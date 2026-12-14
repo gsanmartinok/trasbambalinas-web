@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tras Bambalinas</title>
+
+<meta name="description" content="Tras Bambalinas - Indumentaria, calzados y accesorios de Danzas y bordado.">
+<meta name="robots" content="noindex, follow">
+
+<meta property="og:title" content="Tras Bambalinas - Indumentaria, calzados y accesorios de Danzas y bordado.">
+<meta property="og:description" content="Algo hermoso está en camino.">
+<meta property="og:image" content="TB_LOGO-(FIXED).png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #FEEBE5;
+    --pink: #F472A0;
+    --pink-deep: #D4366E;
+    --text: #4a2030;
+    --text-light: #8a5060;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem 1.2rem 5.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .logo {
+    max-width: min(480px, 85vw);
+    width: 100%;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  .interactive-container {
+    width: min(420px, 85vw);
+    height: 80px;
+    margin: 0.5rem auto 1.2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .interactive-img {
+    position: absolute;
+    object-fit: contain;
+    will-change: transform, opacity;
+    transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .interactive-img-initial {
+    opacity: 1;
+    max-width: 90%;
+    max-height: 90%;
+    transform: scale(1);
+  }
+
+  .interactive-img-hover {
+    opacity: 0;
+    max-width: 130%;
+    max-height: 130%;
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 600px) {
+    .interactive-container {
+      width: min(340px, 90vw);
+      height: 65px;
+      margin: 0.4rem auto 1rem;
+    }
+    .interactive-img-initial { max-width: 70%; max-height: 70%; }
+    .interactive-img-hover   { max-width: 110%; max-height: 110%; }
+  }
+
+  .interactive-container:hover .interactive-img-initial,
+  .interactive-container.active .interactive-img-initial {
+    opacity: 0; transform: scale(1.05);
+  }
+
+  .interactive-container:hover .interactive-img-hover,
+  .interactive-container.active .interactive-img-hover {
+    opacity: 1; transform: scale(1);
+  }
+
+  .tagline {
+    font-style: italic;
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    color: var(--text-light);
+    letter-spacing: 0.02em;
+    margin: 0 0 2.8rem;
+    opacity: 0;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--pink);
+    margin: 0 auto 2.8rem;
+    opacity: 0;
+  }
+
+  /* ==========================================================================
+     REDES SOCIALES
+     ========================================================================== */
+  .social {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .social-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 48px;
+    width: 48px;
+    border-radius: 24px;
+    border: 1.5px solid var(--pink);
+    color: var(--pink-deep);
+    text-decoration: none;
+    overflow: hidden;
+    background: transparent;
+    padding-left: 12.5px;
+    transform: translate3d(0, 0, 0);
+    will-change: width, transform, background, color;
+    transition: width 0.38s cubic-bezier(0.25, 1, 0.5, 1),
+                background 0.25s ease,
+                color 0.25s ease,
+                transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.28s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    opacity: 0;
+  }
+
+  .social-link svg {
+    width: 20px; height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .social-link span {
+    display: inline-block;
+    white-space: nowrap;
+    opacity: 0;
+    margin-left: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transform: translateX(-4px);
+    transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.25, 1, 0.5, 1);
+    pointer-events: none;
+  }
+
+  .social-link:hover,
+  .social-link.active {
+    width: 215px;
+    background: var(--pink);
+    color: #ffffff;
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 6px 18px rgba(244, 114, 160, 0.35);
+  }
+
+  .social-link:hover span,
+  .social-link.active span {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.08s;
+  }
+
+  .social-link:active,
+  .social-link.pressed {
+    transform: translate3d(0, 0, 0) scale(0.95) !important;
+    transition-duration: 0.1s !important;
+  }
+
+  /* ==========================================================================
+     TEXTURA DE FONDO
+     --textura-opacidad : 0 a 1
+     --textura-ancho    : ancho en desktop / mobile vía @media
+     ========================================================================== */
+  :root {
+    --textura-opacidad : 0.18;
+    --textura-ancho    : 55vw;
+  }
+
+  @media (max-width: 600px) {
+    :root { --textura-ancho: 130vw; }
+  }
+
+  .textura {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--textura-ancho);
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    transition: opacity 0.4s ease;
+  }
+
+  .textura.lista { opacity: var(--textura-opacidad); }
+
+  /* ==========================================================================
+     CINTAS DE ESQUINA
+     --cinta-top-size / --cinta-bottom-size : tamaño (px)
+     --cinta-top-x / y / --cinta-bottom-x / y : desplazamiento
+     filter: blur() en .cinta-top-right : profundidad de plano
+     ========================================================================== */
+  :root {
+    --cinta-top-size    : 150px;
+    --cinta-bottom-size : 200px;
+    --cinta-top-x       : 30%;
+    --cinta-top-y       : -5%;
+    --cinta-bottom-x    : -5%;
+    --cinta-bottom-y    : 25%;
+  }
+
+  #cintas-wrap {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .cinta-esquina {
+    position: absolute;
+    pointer-events: none;
+    opacity: var(--cinta-opacidad);
+    z-index: 0;
+  }
+
+  .cinta-top-right {
+    width: var(--cinta-top-size);
+    top: 0; right: 0;
+    transform-origin: top right;
+    transform: translate(var(--cinta-top-x), var(--cinta-top-y));
+    filter: blur(0px);
+  }
+
+  .cinta-bottom-left {
+    width: var(--cinta-bottom-size);
+    bottom: 60px; left: 0;
+    transform-origin: bottom left;
+    transform: translate(var(--cinta-bottom-x), var(--cinta-bottom-y));
+  }
+
+  /* ==========================================================================
+     POPUP PROMOCIONAL
+     --popup-delay : tiempo antes de aparecer
+     ========================================================================== */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(74, 32, 48, 0.55);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .popup-overlay.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .popup-box {
+    background: var(--pink-deep);
+    color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    overflow: hidden;
+    transform: translateY(16px) scale(0.97);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+  }
+
+  .popup-overlay.visible .popup-box {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Carrusel de imágenes */
+  .popup-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .popup-slides {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .popup-img {
+    width: 100%;
+    flex-shrink: 0;
+    display: block;
+    aspect-ratio: 1080 / 1350;
+    object-fit: cover;
+  }
+
+  /* Flechas de navegación */
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--pink-deep);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .carousel-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .carousel-btn.prev { left: 10px; }
+  .carousel-btn.next { right: 10px; }
+  .carousel-btn.visible { opacity: 0.6; }
+  .carousel-btn.oculto  { opacity: 0; }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .carousel-dots.visible { opacity: 0.6; }
+  .carousel-dots.oculto  { opacity: 0; }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .carousel-dot.activo {
+    background: #ffffff;
+    transform: scale(1.25);
+  }
+
+  .popup-content {
+    padding: 1.4rem 1.4rem 1.6rem;
+    text-align: center;
+  }
+
+  .popup-title {
+    font-size: clamp(0.95rem, 3.5vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.45;
+    margin: 0 0 0.75rem;
+  }
+
+  .popup-title strong { font-weight: 800; }
+
+  .popup-legal {
+    font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+    opacity: 0.8;
+    line-height: 1.5;
+    margin: 0 0 1.2rem;
+  }
+
+  .popup-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.4rem;
+    background: #ffffff;
+    color: var(--pink-deep);
+    border: none;
+    border-radius: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .popup-close:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  /* ==========================================================================
+     FOOTER DESPLEGABLE
+     ========================================================================== */
+  .footer-map-sheet {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    background: var(--pink-deep);
+    color: #ffffff;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transform: translate3d(0, calc(100% - 54px), 0);
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .footer-header {
+    height: 54px;
+    padding: 0 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .footer-header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.85rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .footer-header-title svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+  .footer-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: clamp(0.68rem, 2.5vw, 0.78rem);
+    opacity: 0.9;
+    font-weight: 400;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .footer-indicator svg {
+    width: 14px; height: 14px;
+    fill: currentColor;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .footer-indicator .text-full { display: inline; }
+  .footer-indicator .text-short { display: none; }
+
+  @media (max-width: 480px) {
+    .footer-header { padding: 0 0.8rem; }
+    .footer-indicator .text-full  { display: none; }
+    .footer-indicator .text-short { display: inline; }
+  }
+
+  .footer-content {
+    padding: 1.2rem 1.2rem calc(1.8rem + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  @media (min-width: 768px) {
+    .footer-content { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+
+  .map-container {
+    width: 100%;
+    height: 200px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #e5e3df;
+  }
+
+  .map-container iframe { width: 100%; height: 100%; border: 0; }
+
+  .info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .info-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--bg);
+  }
+
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.3rem 0.65rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    width: fit-content;
+    margin-bottom: 0.2rem;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .rating-badge:hover { opacity: 0.8; transform: translateY(-1px); }
+
+  .stars {
+    color: #FFD700;
+    display: inline-flex;
+    gap: 1px;
+    font-size: 0.85rem;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    opacity: 0.95;
+  }
+
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.3rem;
+    background: #ffffff;
+    color: var(--pink-deep);
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-maps:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
+
+  .footer-map-sheet:hover,
+  .footer-map-sheet.active { transform: translate3d(0, 0, 0); }
+
+  .footer-map-sheet:hover .footer-indicator svg,
+  .footer-map-sheet.active .footer-indicator svg { transform: rotate(180deg); }
+</style>
+</head>
+<body>
+
+<img class="textura" id="textura" src="TEXTURA.png" alt="" aria-hidden="true">
+<div id="cintas-wrap">
+  <img class="cinta-esquina cinta-top-right" src="CINTA_TOP.png" alt="" aria-hidden="true">
+  <img class="cinta-esquina cinta-bottom-left" src="CINTA_BOTTOM.png" alt="" aria-hidden="true">
+</div>
+
+<img class="logo" id="logo" alt="Logo Tras Bambalinas" src="TB_LOGO-(FIXED).png" onerror="this.onerror=null;this.src='https://placehold.co/400x120/FEEBE5/D4366E?text=Tras+Bambalinas';" />
+
+<div class="interactive-container" id="interactiveBox">
+  <img src="SEPARADOR.png" alt="Cinta de ballet" class="interactive-img interactive-img-initial" onerror="this.onerror=null;this.src='https://placehold.co/380x100/FEEBE5/D4366E?text=Cinta+Ballet';" />
+  <img src="SEPARADOR_ALT.png" alt="Texto formado por cinta" class="interactive-img interactive-img-hover" onerror="this.onerror=null;this.src='https://placehold.co/380x100/D4366E/FFFFFF?text=Texto+en+Cinta';" />
+</div>
+
+<p class="tagline" id="tagline">Algo hermoso está en camino.</p>
+<div class="divider" id="divider"></div>
+
+<div class="social" id="social">
+  <a href="https://www.instagram.com/trasbambalinas.ctes" target="_blank" rel="noopener" aria-label="Instagram" class="social-link" id="social-ig">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.43.403a4.9 4.9 0 0 1 1.772 1.153 4.9 4.9 0 0 1 1.153 1.772c.163.46.35 1.26.403 2.43.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.43a4.9 4.9 0 0 1-1.153 1.772 4.9 4.9 0 0 1-1.772 1.153c-.46.163-1.26.35-2.43.403-1.265.058-1.645.07-4.849.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.43-.403a4.9 4.9 0 0 1-1.772-1.153 4.9 4.9 0 0 1-1.153-1.772c-.163-.46-.35-1.26-.403-2.43C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.43a4.9 4.9 0 0 1 1.153-1.772 4.9 4.9 0 0 1 1.772-1.153c.46-.163 1.26-.35 2.43-.403C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.74 0 8.333.015 7.053.072 5.775.131 4.9.333 4.14.63A7.07 7.07 0 0 0 1.522 2.257 7.07 7.07 0 0 0 .63 4.14C.333 4.9.131 5.775.072 7.053.015 8.333 0 8.74 0 12c0 3.26.015 3.667.072 4.947.059 1.278.261 2.153.558 2.913.308.793.72 1.467 1.627 2.374A7.07 7.07 0 0 0 4.14 23.37c.76.297 1.635.5 2.913.558C8.333 23.985 8.74 24 12 24c3.26 0 3.667-.015 4.947-.072 1.278-.059 2.153-.261 2.913-.558a7.07 7.07 0 0 0 2.374-1.627 7.07 7.07 0 0 0 1.627-2.374c.297-.76.5-1.635.558-2.913C23.985 15.667 24 15.26 24 12c0-3.26-.015-3.667-.072-4.947-.059-1.278-.261-2.153-.558-2.913a7.07 7.07 0 0 0-1.627-2.374A7.07 7.07 0 0 0 19.86.63C19.1.333 18.225.131 16.947.072 15.667.015 15.26 0 12 0zm0 5.838A6.162 6.162 0 1 0 12 18.162 6.162 6.162 0 0 0 12 5.838zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+    <span>@trasbambalinas.ctes</span>
+  </a>
+  <a href="https://www.facebook.com/trasbambalinas.ctes" target="_blank" rel="noopener" aria-label="Facebook" class="social-link" id="social-fb">
+    <svg viewBox="0 0 24 24"><path d="M22.676 0H1.324C.593 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294H9.689v-3.621h3.129V8.41c0-3.099 1.894-4.785 4.659-4.785 1.325 0 2.464.097 2.796.141v3.24h-1.921c-1.5 0-1.792.721-1.792 1.771v2.311h3.584l-.465 3.63H16.56V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .593 23.408 0 22.676 0"/></svg>
+    <span>@trasbambalinas.ctes</span>
+  </a>
+  <a href="https://wa.me/5493795006079?text=Hola!%20Quisiera%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link" id="social-wa">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <span>Chateá con nosotros</span>
+  </a>
+</div>
+
+<!-- POPUP — imágenes: POPUP_PROMO.png y POPUP_PROMO_2.png (1080x1350px) -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-box">
+    <div class="popup-carousel">
+      <div class="popup-slides" id="popupSlides">
+        <img class="popup-img" src="POPUP_PROMO.png" alt="Flash Sale XL">
+        <img class="popup-img" src="POPUP_PROMO_2.png" alt="Flash Sale XL – detalle">
+      </div>
+
+      <button class="carousel-btn prev" id="carouselPrev" aria-label="Anterior">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="carousel-btn next" id="carouselNext" aria-label="Siguiente">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+      </button>
+
+      <div class="carousel-dots" id="carouselDots">
+        <div class="carousel-dot activo"></div>
+        <div class="carousel-dot"></div>
+      </div>
+    </div>
+
+    <div class="popup-content">
+      <p class="popup-title">¡Aprovechá todo el año nuestra increíble promoción <strong>FLASH SALE XL</strong>!</p>
+      <p class="popup-legal">Promoción válida en productos seleccionados, exclusivamente mediante pago en efectivo o transferencia bancaria.</p>
+      <button class="popup-close" id="popupClose">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-map-sheet" id="footerSheet">
+  <div class="footer-header" id="footerHeader">
+    <div class="footer-header-title">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>UBICACIÓN &amp; INFORMACIÓN</span>
+    </div>
+    <div class="footer-indicator">
+      <span class="text-full">Tocá o deslizá para abrir</span>
+      <span class="text-short">Tocá para abrir</span>
+      <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+    </div>
+  </div>
+
+  <div class="footer-content">
+    <div class="map-container">
+      <iframe src="https://maps.google.com/maps?q=Tras+Bambalinas,+La+Rioja+437,+Corrientes,+Argentina&t=&z=17&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación Tras Bambalinas"></iframe>
+    </div>
+    <div class="info-container">
+      <div class="info-title">TRAS BAMBALINAS</div>
+      <a class="rating-badge" href="https://www.google.com/maps/place/Tras+Bambalinas/@-27.4622779,-58.8374481,17z/data=!4m6!3m5!1s0x94456ca5b417e175:0xa4eb44573a5fcb86!8m2!3d-27.4622779!4d-58.8374481!16s%2Fg%2F11h1dgxnyj#lrd=0x94456ca5b417e175:0xa4eb44573a5fcb86,1" target="_blank" rel="noopener" aria-label="Ver reseñas en Google">
+        <span>4.8</span>
+        <div class="stars">★★★★★</div>
+        <span style="opacity:0.85;font-weight:400;">en Google</span>
+      </a>
+      <div class="info-item">📍 Corrientes, Argentina</div>
+      <div class="info-item">🏢 <strong>Domicilio Fiscal:</strong> La Rioja 437, W3400BZA Corrientes</div>
+      <div class="info-item">📄 <strong>CUIT / Razón Social:</strong> 27-13309104-7</div>
+      <a href="https://maps.app.goo.gl/2q7x2eWz34pD2YWF7" target="_blank" rel="noopener" class="btn-maps">
+        <span>Abrir en Google Maps</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+  // ── TEXTURA ──────────────────────────────────────────────────────────────
+  const texturaEl = document.getElementById('textura');
+
+  function posicionarTextura() {
+    const logo    = document.getElementById('logo');
+    const social  = document.getElementById('social');
+    if (!logo || !social || !texturaEl) return;
+    const zonaMedio = ((logo.getBoundingClientRect().top + window.scrollY) +
+                       (social.getBoundingClientRect().bottom + window.scrollY)) / 2;
+    texturaEl.style.maxHeight = 'none';
+    const h = texturaEl.offsetHeight || 0;
+    texturaEl.style.top = (zonaMedio - h / 2) + 'px';
+    texturaEl.classList.add('lista');
+  }
+
+  function mostrarTextura() {
+    posicionarTextura();
+    requestAnimationFrame(() => requestAnimationFrame(posicionarTextura));
+  }
+
+  window.addEventListener('load', () => setTimeout(mostrarTextura, 120));
+  window.addEventListener('resize', posicionarTextura);
+
+  // ── ANIMACIÓN DE ENTRADA ─────────────────────────────────────────────────
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.to("#logo",        { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" })
+    .to("#interactiveBox", { opacity: 1, duration: 0.6, ease: "power1.out" }, "-=0.3")
+    .to("#tagline",     { opacity: 1, duration: 0.5, ease: "power1.out" }, "-=0.2")
+    .to("#divider",     { opacity: 1, duration: 0.4 }, "-=0.1")
+    .to("#social-ig",   { opacity: 1, duration: 0.4, ease: "power1.out" }, "-=0.0")
+    .to("#social-fb",   { opacity: 1, duration: 0.4, ease: "power1.out" }, "-=0.25")
+    .to("#social-wa",   { opacity: 1, duration: 0.4, ease: "power1.out" }, "-=0.25");
+
+  // ── IMAGEN INTERACTIVA ───────────────────────────────────────────────────
+  const interactiveBox = document.getElementById('interactiveBox');
+  let interactiveTimeout;
+
+  interactiveBox.addEventListener('touchstart', () => {
+    clearTimeout(interactiveTimeout);
+    interactiveBox.classList.add('active');
+    if (navigator.vibrate) navigator.vibrate(8);
+  }, { passive: true });
+
+  interactiveBox.addEventListener('touchend', () => {
+    interactiveTimeout = setTimeout(() => interactiveBox.classList.remove('active'), 1200);
+  }, { passive: true });
+
+  // ── POPUP ────────────────────────────────────────────────────────────────
+  const popupOverlay = document.getElementById('popupOverlay');
+  const popupClose   = document.getElementById('popupClose');
+  const slides       = document.getElementById('popupSlides');
+  const dots         = document.querySelectorAll('.carousel-dot');
+  const btnPrev      = document.getElementById('carouselPrev');
+  const btnNext      = document.getElementById('carouselNext');
+  const dotsWrap     = document.getElementById('carouselDots');
+
+  let slideActual = 0;
+  const totalSlides = 2;
+  let carouselTimer = null;
+
+  function irASlide(n) {
+    slideActual = (n + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(-${slideActual * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('activo', i === slideActual));
+    resetCarouselTimer();
+  }
+
+  function mostrarControles() {
+    btnPrev.classList.add('visible');
+    btnNext.classList.add('visible');
+    dotsWrap.classList.add('visible');
+    btnPrev.classList.remove('oculto');
+    btnNext.classList.remove('oculto');
+    dotsWrap.classList.remove('oculto');
+  }
+
+  function resetCarouselTimer() {
+    clearTimeout(carouselTimer);
+    mostrarControles();
+    carouselTimer = setTimeout(() => {
+      btnPrev.classList.remove('visible');
+      btnNext.classList.remove('visible');
+      dotsWrap.classList.remove('visible');
+    }, 2000);
+  }
+
+  btnPrev.addEventListener('click', () => irASlide(slideActual - 1));
+  btnNext.addEventListener('click', () => irASlide(slideActual + 1));
+
+  popupOverlay.addEventListener('mousemove', mostrarControles);
+  popupOverlay.addEventListener('touchstart', mostrarControles, { passive: true });
+
+  setTimeout(() => {
+    popupOverlay.classList.add('visible');
+  }, 5000);
+
+  function cerrarPopup() { popupOverlay.classList.remove('visible'); }
+  popupClose.addEventListener('click', cerrarPopup);
+  popupOverlay.addEventListener('click', (e) => { if (e.target === popupOverlay) cerrarPopup(); });
+
+  // Swipe en mobile
+  let touchStartX = 0;
+  slides.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  slides.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) irASlide(slideActual + (diff > 0 ? 1 : -1));
+  }, { passive: true });
+
+  // ── FOOTER ───────────────────────────────────────────────────────────────
+  const footerSheet  = document.getElementById('footerSheet');
+  const footerHeader = document.getElementById('footerHeader');
+
+  footerHeader.addEventListener('click', (e) => {
+    e.stopPropagation();
+    footerSheet.classList.toggle('active');
+    if (navigator.vibrate) navigator.vibrate(10);
+  });
+
+  // ── SOCIAL LINKS TOUCH ───────────────────────────────────────────────────
+  const links = document.querySelectorAll('.social-link');
+  let currentActive = null;
+
+  function setActiveLink(el) {
+    if (currentActive !== el) {
+      links.forEach(l => l.classList.remove('active', 'pressed'));
+      if (el) { el.classList.add('active'); if (navigator.vibrate) navigator.vibrate(8); }
+      currentActive = el;
+    }
+  }
+
+  window.addEventListener('touchmove', (e) => {
+    const t = e.touches[0];
+    const el = document.elementFromPoint(t.clientX, t.clientY);
+    setActiveLink(el ? el.closest('.social-link') : null);
+  }, { passive: true });
+
+  links.forEach(link => {
+    link.addEventListener('touchstart', () => { setActiveLink(link); link.classList.add('pressed'); }, { passive: true });
+    link.addEventListener('touchend', () => {
+      link.classList.remove('pressed');
+      setTimeout(() => { if (currentActive === link) setActiveLink(null); }, 400);
+    }, { passive: true });
+  });
+
+  document.addEventListener('touchstart', (e) => {
+    if (!footerSheet.contains(e.target) && footerSheet.classList.contains('active')) footerSheet.classList.remove('active');
+    if (!e.target.closest('.social-link')) setActiveLink(null);
+  }, { passive: true });
+
+  document.addEventListener('click', (e) => {
+    if (!footerSheet.contains(e.target) && footerSheet.classList.contains('active')) footerSheet.classList.remove('active');
+  });
+</script>
+</body>
+</html>
