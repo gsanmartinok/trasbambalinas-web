@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 gsanmartinok
+Copyright (c) 2026 Gabriel San Martín (gsanmartinok)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,49 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+----------------------------------------------------------------------
+LICENSING SCOPE AND INTELLECTUAL PROPERTY NOTICE
+----------------------------------------------------------------------
+
+1. SOFTWARE SOURCE CODE
+
+The MIT License applies to the original software source code and associated
+technical documentation made available within this repository.
+
+2. VISUAL IDENTITY AND ARTISTIC ASSETS
+
+The following materials are expressly excluded from the MIT License:
+
+- Brand identity and visual identification systems.
+- Original logotype and imagotype.
+- Brand names and distinctive graphic identifiers.
+- Original artistic compositions and illustrations.
+- Brand-specific graphic textures and decorative elements.
+- Promotional artwork and advertising materials.
+- Original commercial and visual communication assets.
+
+These materials remain subject to their respective intellectual property
+rights.
+
+3. BRAND IDENTIFICATION AND COMMERCIAL REPRESENTATION
+
+No permission to use the Tras Bambalinas brand name, logotype, imagotype,
+or other distinctive brand identifiers is granted by the MIT License.
+
+The use of these materials must not imply affiliation, endorsement,
+sponsorship, or commercial authorization.
+
+4. THIRD-PARTY COMPONENTS
+
+External libraries, typefaces, services, and other third-party components
+remain subject to their respective licenses and terms of use.
+
+5. ADDITIONAL DOCUMENTATION
+
+For further information regarding the licensing of visual assets and
+intellectual property, refer to ASSET-LICENSE.md.
+
+Copyright (c) 2026 Gabriel San Martín.
+All rights reserved with respect to the excluded visual and artistic assets.
